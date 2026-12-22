@@ -320,3 +320,6 @@ tuba) play while a cake bakes. Every squeeze, drop and hammer blow is drawn from
 - **From huge to small in one move:** two lights in a tunnel match-cut onto goggles at zoom 30, then one log-eased pull-back.
 - **A long look needs a reverse shot:** the face between dark silhouettes, seen from the shelf, then the row, then the face.
 - Side view: the near arm covers a happy eye and the mouth and leaves stray marks; use normal eyes, no mouth, arm down.
+- **Re-rendering part of a film:** delete that range on the pod and let `--frames` fill it (the film's `redo.sh "a b"`). A shot whose
+  start moved has a new `dur`, so ALL its frames change: redo it to its end, or a jump appears where old and new frames meet.
+- **Find jumps by numbers:** mean difference between consecutive frames at 160x90 lists every cut; any time that isn't a cut is a fault.
