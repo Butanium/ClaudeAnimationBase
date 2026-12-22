@@ -36,6 +36,7 @@ ensure_template() {
     return
   fi
   id=$(jq -r .id <<<"$have")
+  [ "${RP_VIA:-}" != gql ] || { echo "$id"; return; }   # GraphQL: use the template as it is
   local keys='{imageName, containerDiskInGb, volumeInGb: (.volumeInGb // 0), ports, env, dockerStartCmd}'
   if [ "$(jq -S "$keys" <<<"$want")" != "$(jq -S "$keys" <<<"$have")" ]; then
     rp PATCH "/templates/$id" "$(jq 'del(.name, .isPublic, .category)' <<<"$want")" >/dev/null

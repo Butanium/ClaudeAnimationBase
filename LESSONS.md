@@ -56,6 +56,11 @@ film. Add to it when a film ends, or as soon as something costs you an hour.
   load average 20-70 from other crews): one `--soft-gl` page drew 14 frames at 50-350 ms each, then one frame took
   94 s and the rest 1-16 s (24 frames in 6.8 min). The same frames on an RTX A4000 pod: 70-130 ms in a sheet.
 
+- **rest.runpod.io stopped resolving (2026-12-22, NXDOMAIN on public resolvers too):** `runpod_env.sh` now checks and, when the host is
+  missing, sends the same calls through GraphQL (`rp_gql`), which still worked. Template edits still need REST.
+- **`--frames` is resumable, so it skips old frames:** after a rough at another fps (or any scene change) delete
+  `out/frames` in this checkout's folder ON THE POD first, or the final film keeps rough frames.
+
 ### p5.brush traps
 - **inkLine silently draws nothing** for 2 points with curvature > 0 and for a NaN point (core's lerp() on arrays
   gives NaN). Both are guarded in core.js now (straight 2-point lines, a console warning); paint() throws on NaN.
@@ -102,6 +107,10 @@ film. Add to it when a film ends, or as soon as something costs you an hour.
   one side: draw symmetric outlines as two mirrored strokes.
 - **Pale over dark as a full wash works:** pale 255-opacity washes read cleanly over a night sky (rain streaks at night).
 - **Imported code keeps light ink over dark** even when its author knew the trap: check every light line in an import.
+
+- **Tiny shapes with an outline become black specks** (water drops a few px wide): the ink brush has a minimum width, so
+  below ~10 px on screen paint a flat wash with `ink: null`.
+- **Loop order when shapes nest** (tunnel arches): paint the biggest first; the other way round the nearest one covers all.
 
 ### Patterns
 - **Narrated films: the voice sets the clock.** Write the script with `{beat}` markers and `[pauses]`, voice it
@@ -218,6 +227,15 @@ film. Add to it when a film ends, or as soon as something costs you an hour.
   width is .12 x the size argument, which the font string overrides for the glyphs, so a big size + small font = a wide
   halo. Code: ~/claude-playgrounds/manifold-films/engine/styletest/paint/kit/src/scenes/mf_*.js.
 
+- **Band shots on a shelf:** compute the camera's y from the zoom (`shelfY - 275/zoom`), so the board always sits at the same height in the
+  frame; hand-picked y values left half the frame empty.
+- **A sound list as the animator:** helpers over the sorted onsets (`since`, `until`, `held`, `glide`) give every player a pose that is caused
+  by its own notes, and `until` gives the wind-up BEFORE the hit (a hammer, a falling drop that lands when it's heard).
+- **Count the beat from the ticks, not from bpm:** with a short bar and an accelerando, a phase interpolated between the
+  recorded ticks stays right everywhere (`AC.ph`).
+- **Inserting a pause late in a film:** shots after it run on the old clock through a wrapper (`t => shot(t - SH)`), with SH read from the
+  timeline; nothing inside them changes.
+
 ## Films
 
 ### Plink (2026-09-23) — ~/claude-playgrounds/water-step/animation
@@ -292,3 +310,13 @@ and runs up the runway to the horizon.
 - Flat washes for big areas kept a wash-heavy 22 s film at 220 ms/frame `--clip` on an A5000 with no FRAMEBUFFER
   errors; a 4-frame `--soft-gl --draft` CPU sheet ran at ~90 ms/frame for the same scene.
 
+### Accordion, Not Cello (2026-12-22) — ~/claude-playgrounds/accordion-film/animation
+A 104 s musical cartoon for a polka: seven instruments that are two things at once (a cello whose belly is bellows, a bee in a
+tuba) play while a cake bakes. Every squeeze, drop and hammer blow is drawn from the soundtrack's note list. Code: `lib/accordion/`.
+- **Cast sheet first, rest and playing side by side:** the jokes that carried the film came from looking at it (reels can't shut, so
+  the cassette is the one that sweats).
+- **Ask what a character can't do.** Screws turn instead of looking; the timer never looks at all. Each limit became a gag.
+- **A cause for every end position:** the horn stands on the timer because nobody thinks about the timer, so the bell throws it.
+- **From huge to small in one move:** two lights in a tunnel match-cut onto goggles at zoom 30, then one log-eased pull-back.
+- **A long look needs a reverse shot:** the face between dark silhouettes, seen from the shelf, then the row, then the face.
+- Side view: the near arm covers a happy eye and the mouth and leaves stray marks; use normal eyes, no mouth, arm down.

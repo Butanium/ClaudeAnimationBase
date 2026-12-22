@@ -157,3 +157,13 @@ painted from it is heard, on the frame it sounds.
 Patterns worth keeping even without the code: sync by construction (paint events from the sound's own data, never
 hand-time them), one timeline read by both sound and picture, and shots timed from their own start or from beats.
 The lessons behind these are in LESSONS.md.
+
+## accordion/ — a kitchen and a band driven by a note list (Accordion, Not Cello, 2026-12-22)
+
+Snapshots to copy into `src/scenes/` and adapt, like plink/. Load in this order after a `TL` file written by `timeline.py`.
+
+| file | what it gives you | expects |
+|---|---|---|
+| `base.js` (`acc_base.js`) | `AC`: a score as functions of time (`since`, `until`, `hit`, `held`, `glide`, `ph`), plus drawing helpers (blob, tube, limb, round cartoon eyes with lids) | `TL = {sec, eighth, n: {who: [[t, midi, dur, pan]]}}` |
+| `cast.js` (`acc_cast.js`) | `CAST`: an accordion-cello and its crooked cousin, a horn with a bow tie, a bee in a tuba, a latch hammering a pipe, a jar of peas, a dripping cassette, a projector-timer, a ball. Sheet: `cast.jpg` | `AC` |
+| `set.js` (`acc_set.js`) | `SET`: a sunny kitchen in one world (tiles, shelf, hanging spoons that dance, window with curtains, oven with a door and a rising cake, a door with a handle, a stool); skips what the camera doesn't see | `AC`, `CAST.C` |
