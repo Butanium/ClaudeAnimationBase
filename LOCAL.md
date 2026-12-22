@@ -53,7 +53,7 @@ remote/runpod_render.sh --clip --audio=song.wav --out=out/video.mp4             
 remote/runpod_session.sh status      # pod, GPU, $/h, idle minutes
 remote/runpod_session.sh stop        # delete the pod when you're done
 ```
-- **Billing:** `RUNPOD_API_KEY` = Clément's personal account (dumasclement2002@gmail.com). Every new pod prints the
+- **Billing:** `RUNPOD_API_KEY` = Clément's personal account. Every new pod prints the
   account it bills: if it says matsprogram.org, your session inherited a stale environment: `. ~/.secrets` and rerun
   (see `~/docs/runpod.md`). `CLAWD_RUNPOD_API_KEY` overrides the key.
 - **One pod per machine**, shared by all checkouts (state + lock in `~/.cache/clawd-render/`, each checkout in its own
