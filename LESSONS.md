@@ -113,6 +113,14 @@ film. Add to it when a film ends, or as soon as something costs you an hour.
 - **Loop order when shapes nest** (tunnel arches): paint the biggest first; the other way round the nearest one covers all.
 
 ### Patterns
+- **Grading a whole drawing:** `graded(c => mixCol(c, night, .6), () => draw())` (core.js) passes every colour painted inside through a function:
+  night, a blush, a rim of light (the same drawing twice, pale and shifted, behind the dark one). With a constant function and
+  `NOFILL = true` any character becomes its own exact silhouette: draw cast shadows with the character, not with a new shape.
+- **Metal without gradients:** 5-7 flat ribbons along a tube, each narrower and pushed toward the light, plus a thin cool one on the dark
+  side (`SOLO.brass`). Scale the ribbon widths by k(i) per point and the shine opens along the tube as k grows.
+- **Folding a flat character:** split every shape at the crease line and squeeze, shear or mirror the far side (`FOLDS`, `pieces`). A mirrored
+  piece goes on top in the back's colour. Unfolding is the same numbers going back to 0.
+- **A shadow must be read upright:** shadows lying sideways on a floor didn't read (a bee became a chicken); on a wall they did at once.
 - **Narrated films: the voice sets the clock.** Write the script with `{beat}` markers and `[pauses]`, voice it
   (edge-tts gives word boundaries), and derive shots, beats and every word's time from the voice. Time every read
   from a beat or, better, from the exact word ("tosses") so the action starts as the word starts; a re-voice then
@@ -323,3 +331,11 @@ tuba) play while a cake bakes. Every squeeze, drop and hammer blow is drawn from
 - **Re-rendering part of a film:** delete that range on the pod and let `--frames` fill it (the film's `redo.sh "a b"`). A shot whose
   start moved has a new `dur`, so ALL its frames change: redo it to its end, or a jump appears where old and new frames meet.
 - **Find jumps by numbers:** mean difference between consecutive frames at 160x90 lists every cut; any time that isn't a cut is a fault.
+
+### Horn Concerto (Unfinished, Not His Fault) (2026-12-25) — ~/claude-playgrounds/horn-film/animation
+A 186 s film: a cardboard horn is interrupted by a real orchestra until, during one held note, he gets round. Code: `lib/concerto/`.
+- **One sheet decides:** the hero flat, folded and round on one page came before any set; if that hadn't worked nothing else would.
+- **Set-up and pay-off in the walk:** he enters edge on, a line, and nobody remarks on it; he leaves the same way with a side.
+- **Continuity is an idea generator:** the director noticed that the curtain was closed three shots before the ending ignored it. The fix (use it
+  as a screen for the shadows) is the best picture in the film.
+- An orchestra of 16 instruments with faces costs ~0.3 s a frame on an RTX 2000 Ada, because everything is flat washes: no fills.

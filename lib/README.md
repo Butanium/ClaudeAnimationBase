@@ -167,3 +167,13 @@ Snapshots to copy into `src/scenes/` and adapt, like plink/. Load in this order 
 | `base.js` (`acc_base.js`) | `AC`: a score as functions of time (`since`, `until`, `hit`, `held`, `glide`, `ph`), plus drawing helpers (blob, tube, limb, round cartoon eyes with lids) | `TL = {sec, eighth, n: {who: [[t, midi, dur, pan]]}}` |
 | `cast.js` (`acc_cast.js`) | `CAST`: an accordion-cello and its crooked cousin, a horn with a bow tie, a bee in a tuba, a latch hammering a pipe, a jar of peas, a dripping cassette, a projector-timer, a ball. Sheet: `cast.jpg` | `AC` |
 | `set.js` (`acc_set.js`) | `SET`: a sunny kitchen in one world (tiles, shelf, hanging spoons that dance, window with curtains, oven with a door and a rising cake, a door with a handle, a stool); skips what the camera doesn't see | `AC`, `CAST.C` |
+
+## concerto/ — a cardboard horn that gets round, an orchestra that plays itself, a concert hall (Horn Concerto, 2026-12-25)
+
+Snapshots to copy into `src/scenes/` and adapt. Load after `accordion/base.js` and `accordion/cast.js`: solo.js, then hall.js.
+
+| file | what it gives you |
+|---|---|
+| `solo.js` | `SOLO.horn(x, y, s, { turn, dmg, round, ... })`: flat card with folds (`dmg` 0..4), edge on (a line), its printed back, and brass opening along the tube (`round` 0..1); `SOLO.profile` (the side view he gets), `SOLO.glove`, `SOLO.brass` / `band` / `dome` for any shiny tube. Sheet: `solo.jpg` |
+| `hall.js` | `HALL`: violin, cello, bass, flute, oboe, clarinet, bassoon with a hat, trumpet, trombone, tuba, timpani, baton (sheet: `orchestra.jpg`); the platform, house curtain, wing and door (`hall.jpg`); the audience from behind and the front row in velvet seats |
+

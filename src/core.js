@@ -203,7 +203,12 @@ function centred(pts, draw) {
 // Adapted from https://github.com/james-banks/ClaudeAnimationBase@69f06f1 (src/core.js, render.mjs), MIT, by James Banks
 // (Copyright (c) 2026 James Banks, MIT); changed: the flag is read with URLSearchParams, so a ?use= path can't trigger it.
 const DRAFT = typeof location !== 'undefined' && new URLSearchParams(location.search).has('draft');
+// GRADE: when set, every painted colour goes through it (a night grade, a blush, a rim of light): GRADE = c => mixCol(c, '#101030', .6)
+let NOFILL = false;   // silhouettes: no watercolour texture
+let GRADE = null; const graded = (g, f) => { const old = GRADE; GRADE = old ? c => old(g(c)) : g; f(); GRADE = old; };
 function paint(pts, o = {}) {
+  if (NOFILL && o.fill) { if (!o.wash && o.ink === null) return; o = { ...o, fill: null }; }
+  if (GRADE) o = { ...o, wash: o.wash && GRADE(o.wash), fill: o.fill && GRADE(o.fill), ink: o.ink === null ? null : GRADE(o.ink || PAL.ink) };
   if (DRAFT && (o.fill || o.hatch)) o = { ...o, wash: o.wash || o.fill, washOp: o.wash ? o.washOp : (o.fillOp ?? 170) * .7, fill: null, hatch: null };
   if (DRAFT && !o.wash && o.ink === null) return;   // a hatch-only shape with no outline leaves nothing to draw
   centred(pts, (P) => paintAt(P, o));
@@ -226,6 +231,7 @@ function paintAt(pts, o) {
 // Two silent traps are guarded here: p5.brush's spline draws NOTHING for 2 points with curvature > 0 (so 2-point lines
 // are drawn straight), and nothing for a NaN point (paint() throws on NaN; this warns instead of vanishing quietly).
 function inkLine(pts, sw = 1, col = PAL.ink, br = 'ink', curv = .5) {
+  if (GRADE) col = GRADE(col);
   if (pts.length < 3) curv = 0;
   if (pts.some(p => !isFinite(p[0]) || !isFinite(p[1]))) { warnOnce('inkLine: a NaN/Infinity point; the line is skipped (lerp() on arrays gives NaN)'); return; }
   centred(pts, (P) => { brush.noFill(); brush.noWash(); brush.noHatch(); brush.set(br, col, sw); brush.spline(P, curv); });
