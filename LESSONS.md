@@ -339,3 +339,5 @@ A 186 s film: a cardboard horn is interrupted by a real orchestra until, during 
 - **Continuity is an idea generator:** the director noticed that the curtain was closed three shots before the ending ignored it. The fix (use it
   as a screen for the shadows) is the best picture in the film.
 - An orchestra of 16 instruments with faces costs ~0.3 s a frame on an RTX 2000 Ada, because everything is flat washes: no fills.
+- **One-frame twitches come from envelopes:** an attack that restarts at .4 on a tied note dipped the whole body for one frame, four times in the
+  key shot. Compare each frame with both its neighbours (they agree, it doesn't) on the finished film; the eye misses it in stills.
