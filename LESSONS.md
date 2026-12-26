@@ -341,3 +341,7 @@ A 186 s film: a cardboard horn is interrupted by a real orchestra until, during 
 - An orchestra of 16 instruments with faces costs ~0.3 s a frame on an RTX 2000 Ada, because everything is flat washes: no fills.
 - **One-frame twitches come from envelopes:** an attack that restarts at .4 on a tied note dipped the whole body for one frame, four times in the
   key shot. Compare each frame with both its neighbours (they agree, it doesn't) on the finished film; the eye misses it in stills.
+- **What a thing is made of needs its own read, early and held** (first viewer, 2026-12-26). The horn was only cardboard, but the viewer took
+  him for a real horn behind a cardboard front and kept looking for what was behind it. The two shots that could have said so went by too fast:
+  he walks on edge on for 2 s, small, among other things to look at, and his printed back is never shown in the film at all. Next time: stop
+  on the edge or the back for a full second, alone in the picture, before the story starts. The transformation itself was seen at once.
