@@ -345,3 +345,7 @@ A 186 s film: a cardboard horn is interrupted by a real orchestra until, during 
   him for a real horn behind a cardboard front and kept looking for what was behind it. The two shots that could have said so went by too fast:
   he walks on edge on for 2 s, small, among other things to look at, and his printed back is never shown in the film at all. Next time: stop
   on the edge or the back for a full second, alone in the picture, before the story starts. The transformation itself was seen at once.
+  Done in the second version: he turns the wrong way first and tunes with his bare cardboard back to the hall. An explanation the viewer needs
+  can be a joke about the character.
+- **Changing a few seconds of a finished film:** render only those frames (`FRAMES=1 … --frames --range=a:b`), set them into the old video with one
+  ffmpeg `trim`/`concat`, and compare every frame outside the stretch with the old film (the horn film's `splice.sh`). Pod time: under 5 minutes.
